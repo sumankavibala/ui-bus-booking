@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useBooking } from "../context/BookingContext";
 
 const Reservation = () => {
@@ -100,14 +100,13 @@ const Reservation = () => {
   );
 
   const renderDeck = (label, seats, isLower) => {
-    const topRow = seats.slice(0, 14); // Double seats
-    const bottomRow = seats.slice(13, 20); // Single seats
+    const topRow = seats.slice(0, 14);
+    const bottomRow = seats.slice(13, 20);
 
     return (
-      <div className="deck">
+      <div className="deck"  style={{padding: '20px'}}>
         <h3 className="deck-name">{label}</h3>
         <div className="deck-box">
-          {/* Front / Steering */}
           <div className="deck-front">
             {isLower && (
               <svg
@@ -131,7 +130,6 @@ const Reservation = () => {
           </div>
 
           <div className="berth">
-            {/* Top Row: Double side */}
             <div className="double-row">
               {[0, 1, 2, 3, 4, 5, 6].map((col) => (
                 <div className="column-pair" key={col}>
@@ -148,8 +146,6 @@ const Reservation = () => {
               ))}
             </div>
             <div />{" "}
-            {/* Replaced unused deck-aisle class but kept for gap spacing calculations */}
-            {/* Bottom Row: Single side */}
             <div className="single-row">
               {[0, 1, 2, 3, 4, 5, 6].map((col) => {
                 const id = bottomRow[col];
@@ -164,7 +160,6 @@ const Reservation = () => {
             </div>
           </div>
 
-          {/* Rear / Toilet */}
           <div className="deck-rear">
             <div className="toilet">
               <div className="toilet-handle" />
@@ -187,14 +182,14 @@ const Reservation = () => {
           {renderDeck("Upper Deck", upperSeats, false)}
         </div>
 
-        <div>
+        <div style={{padding: '20px'}}>
           {selected ? (
             <ReservationForm
               seatNumber={selected}
               onComplete={() => setSelected(null)}
             />
           ) : (
-            <div className="info-card">
+            <div className="info-card" >
               <h3>Select a Seat</h3>
               <p>
                 Please click on an available berth to pick your seat for the
