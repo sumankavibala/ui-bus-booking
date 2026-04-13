@@ -17,7 +17,7 @@ export const BookingProvider = ({ children }) => {
   const addBooking = (passenger) => {
     const newBooking = {
       ...passenger,
-      id: crypto.randomUUID(),
+      id: Date.now().toString(36) + Math.random().toString(36).substring(2),
       date: new Date().toISOString()
     };
     setBookings(prev => [...prev, newBooking]);
