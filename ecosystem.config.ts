@@ -3,9 +3,9 @@ module.exports = {
     {
       name: "bus-seat-booking-ui",
       script: "npm",
-      args: "run dev",
+      args: "run dev -- --host",
       instances: 1,
-      exec_mode: "cluster",
+      exec_mode: "fork",
       env: {
         NODE_ENV: "development",
       },
